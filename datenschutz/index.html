@@ -133,7 +133,7 @@
             Wir stellen Verkauf und Lizenzverwaltung auf Freemius um. Anbieter ist Freemius Inc., 4023 Kennett Pike, Wilmington, DE 19807, USA. Für die Fortführung bestehender Lizenzen werden Name, soweit vorhanden, E-Mail-Adresse, Lizenzschlüssel, Produktzuordnung, Aktivierungslimit und gegebenenfalls Ablaufdatum aus Lemon Squeezy an Freemius übertragen. Die Migration dient der weiteren Bereitstellung Ihrer bereits erworbenen Nutzungsrechte gemäß Art. 6 Abs. 1 lit. b DSGVO und begründet kein neues Abonnement.
           </p>
           <p>
-            Sobald ein Kauf über Freemius erfolgt, übernimmt Freemius die Verkaufs-, Zahlungs- und Steuerabwicklung als Merchant of Record. Dabei werden insbesondere Kontakt-, Rechnungs-, Zahlungs- und Bestelldaten verarbeitet. Für die Lizenzverwaltung in unserem Auftrag gilt das <a href="https://freemius.com/terms/dpa/" target="_blank" rel="noopener noreferrer">Data Processing Addendum von Freemius</a>. Weitere Informationen zu den eigenen Verarbeitungen des Anbieters finden Sie in der <a href="https://freemius.com/privacy/" target="_blank" rel="noopener noreferrer">Datenschutzerklärung von Freemius</a>.
+            Käufe über die Kaufbuttons im Shop werden über Freemius abgewickelt. Das externe Checkout-Skript wird erst nach Anklicken eines Kaufbuttons geladen; dabei wird eine Verbindung zu Freemius hergestellt. Freemius übernimmt die Verkaufs-, Zahlungs- und Steuerabwicklung als Merchant of Record. Dabei werden insbesondere Kontakt-, Rechnungs-, Zahlungs- und Bestelldaten verarbeitet. Für die Lizenzverwaltung in unserem Auftrag gilt das <a href="https://freemius.com/terms/dpa/" target="_blank" rel="noopener noreferrer">Data Processing Addendum von Freemius</a>. Weitere Informationen zu den eigenen Verarbeitungen des Anbieters finden Sie in der <a href="https://freemius.com/privacy/" target="_blank" rel="noopener noreferrer">Datenschutzerklärung von Freemius</a>.
           </p>
 
           <h3>8c. Lizenzprüfung und Aktivierung</h3>
@@ -141,7 +141,7 @@
             Unsere Plugins nutzen eine Schnittstelle auf unserer Website für Lizenzprüfung und Aktivierung. Dabei werden der eingegebene Lizenzschlüssel, die Produktkennung und bei Aktivierung der übermittelte Geräte- beziehungsweise Instanzname verarbeitet. Die Schnittstelle prüft Lizenzstatus und Produktberechtigung beim Lizenzanbieter und stellt nach erfolgreicher Aktivierung ein signiertes Aktivierungszertifikat bereit. Dieses kann den Lizenzschlüssel, Lizenznehmernamen sowie Geräte-, Produkt- und Instanzkennungen enthalten und wird an das Plugin zurückgegeben.
           </p>
           <p>
-            Aktuell verwendet diese Schnittstelle Lemon Squeezy. Nach der technischen Umstellung wird Freemius für die entsprechenden Lizenzanfragen eingesetzt. Je nach Anfrage werden die erforderlichen Lizenz- und Aktivierungsdaten an den jeweiligen Anbieter übermittelt. Zweck ist die Bereitstellung der erworbenen Software gemäß Art. 6 Abs. 1 lit. b DSGVO sowie die Verhinderung unberechtigter Nutzung gemäß Art. 6 Abs. 1 lit. f DSGVO. Eine Übermittlung von Audioinhalten ist für diese Lizenzfunktionen nicht erforderlich und in der derzeitigen Schnittstelle nicht vorgesehen.
+            Die Lizenzschnittstelle verwendet Freemius. Bereits ausgestellte lokale Aktivierungszertifikate bleiben von der Umstellung unberührt. Je nach Anfrage werden die erforderlichen Lizenz- und Aktivierungsdaten an den jeweiligen Anbieter übermittelt. Zweck ist die Bereitstellung der erworbenen Software gemäß Art. 6 Abs. 1 lit. b DSGVO sowie die Verhinderung unberechtigter Nutzung gemäß Art. 6 Abs. 1 lit. f DSGVO. Eine Übermittlung von Audioinhalten ist für diese Lizenzfunktionen nicht erforderlich und in der derzeitigen Schnittstelle nicht vorgesehen.
           </p>
 
           <h3>9. Empfänger und Auftragsverarbeitung</h3>
@@ -266,7 +266,7 @@
             We are moving sales and license management to Freemius, provided by Freemius Inc., 4023 Kennett Pike, Wilmington, DE 19807, USA. To maintain existing licenses, names where available, email addresses, license keys, product assignments, activation limits and any expiration dates are transferred from Lemon Squeezy to Freemius. This migration supports continued access to your purchased license under Art. 6(1)(b) GDPR and does not create a new subscription.
           </p>
           <p>
-            When a purchase is made through Freemius, it handles sales, payments and taxes as merchant of record, processing contact, billing, payment and order data. License management on our behalf is covered by the <a href="https://freemius.com/terms/dpa/" target="_blank" rel="noopener noreferrer">Freemius Data Processing Addendum</a>. See the <a href="https://freemius.com/privacy/" target="_blank" rel="noopener noreferrer">Freemius Privacy Policy</a> for information about the provider's own processing.
+            Purchases through the shop's buy buttons use Freemius. The external checkout script loads only after you click a buy button, establishing a connection to Freemius. It handles sales, payments and taxes as merchant of record, processing contact, billing, payment and order data. License management on our behalf is covered by the <a href="https://freemius.com/terms/dpa/" target="_blank" rel="noopener noreferrer">Freemius Data Processing Addendum</a>. See the <a href="https://freemius.com/privacy/" target="_blank" rel="noopener noreferrer">Freemius Privacy Policy</a> for information about the provider's own processing.
           </p>
 
           <h3>8c. License Validation and Activation</h3>
@@ -274,7 +274,7 @@
             Our plugins use an endpoint on our website for license validation and activation. It processes the submitted license key, product identifier and, for activation, the submitted device or instance name. It checks license status and product entitlement with the license provider and returns a signed activation certificate to the plugin after successful activation. This certificate may contain the license key, licensee name, and device, product and instance identifiers.
           </p>
           <p>
-            The endpoint currently uses Lemon Squeezy. After the technical switch, Freemius will handle the corresponding license requests. Necessary license and activation data is transmitted to the relevant provider depending on the request. This processing provides access to purchased software under Art. 6(1)(b) GDPR and prevents unauthorized use under Art. 6(1)(f) GDPR. Audio content is not needed for these license functions and is not transmitted by the current endpoint.
+            The license endpoint uses Freemius. Previously issued local activation certificates are unaffected by the switch. Necessary license and activation data is transmitted to the relevant provider depending on the request. This processing provides access to purchased software under Art. 6(1)(b) GDPR and prevents unauthorized use under Art. 6(1)(f) GDPR. Audio content is not needed for these license functions and is not transmitted by the current endpoint.
           </p>
 
           <h3>9. Recipients and Processor Relationships</h3>
@@ -342,3 +342,4 @@
   <script src="/script.js"></script>
 </body>
 </html>
+
