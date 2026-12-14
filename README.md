@@ -28,7 +28,84 @@ No build step is required.
 - The newsletter form requires `BREVO_API_KEY` in the hosting environment.
 - The design is responsive and intended to work as a simple deploy-anywhere static page.
 
-## Lemon Squeezy License Entitlements
+## Freemius licensing and Vercel cutover
+
+The public plugin endpoints remain `/api/validate-license` and `/api/activate-license`.
+No plugin update is required for the inspected NoctaTape client: its existing local
+certificates remain valid independently of the license provider. Keep the existing
+`LICENSE_SIGNING_PRIVATE_KEY` unchanged. The certificate helper and signature scheme
+have not changed. The certificate preserves the submitted license-key spelling.
+
+### Vercel environment variables
+
+In Project Settings > Environment Variables add these server-side values for the
+environment being deployed (start with Preview if desired):
+
+| Variable | Value |
+| --- | --- |
+| `FREEMIUS_NOCTATAPE_API_TOKEN` | Product-scoped API Bearer token from NoctaTape product 48349 |
+| `FREEMIUS_BUNDLE_API_TOKEN` | Product-scoped API Bearer token from Everything Bundle product 48352 |
+| `LICENSE_PROVIDER` | `freemius` to switch; `lemonsqueezy` to roll back |
+| `LICENSE_SIGNING_PRIVATE_KEY` | Keep the existing value; do not generate or replace it |
+
+Tokens belong only in Vercel's environment settings, never in repository files or
+variables prefixed `NEXT_PUBLIC_`. Save both product tokens before changing the
+provider. Redeploy after editing variables: changes do not affect existing deployments.
+
+With `LICENSE_PROVIDER` absent, this code continues using Lemon Squeezy, allowing
+deployment before the new secrets are configured. Once `freemius` is selected,
+missing tokens or an upstream failure return an error; they never fall back to
+Lemon Squeezy and accidentally accept a license revoked in Freemius.
+
+Configured entitlement mapping:
+
+- NoctaTape: Freemius product `48349`, plan `85517`, grants `noctatape`.
+- Everything Bundle: Freemius product `48352`, plan `85522`, grants `noctatape`.
+- Pricing IDs are not needed for validation/activation. Per-license quotas remain
+  managed by Freemius; this service does not change them.
+
+New activations use a stable 32-character UID derived from the product, license key
+and computer name already supplied by old plugins. The device URL stored with
+Freemius is an identifier, not a new public website endpoint. A confirmed existing
+install for that license/device is reused instead of consuming another slot.
+Different computers with identical names cannot be distinguished by the old client.
+
+### Verification after redeployment
+
+1. Reopen an already activated plugin without clearing its settings. It should
+   continue to work from its existing local certificate, including while offline.
+2. With a dedicated test license, validate and activate an unactivated installation.
+3. Check that the signed certificate is accepted and Freemius shows one activation.
+4. Repeat on the same computer; Freemius's activation count should not increase.
+5. Test a bundle key and a license at its quota. Cancelled or expired licenses must
+   fail online validation. Local certificates are perpetual and cannot be revoked
+   remotely by this existing plugin design.
+
+The old Lemon Squeezy activation records are not automatically copied. Existing
+offline certificates continue to work, but those devices are not represented in
+Freemius's activation counter until registered there. Keep the export for support;
+do not force existing customers to reactivate just to populate that counter.
+
+### Backup and rollback
+
+The complete pre-migration version is preserved on branch
+`backup/lemonsqueezy-2026-12-14`, commit `043fe521f449059d55656c73eee96e5aadd763b2`.
+The original handlers are also retained in `api/_lib/legacy-activate-license.js`
+and `api/_lib/legacy-validate-license.js` (only their relative imports changed).
+To roll back, set `LICENSE_PROVIDER=lemonsqueezy` and redeploy. Keep the old Lemon
+environment variables while rollback is needed. This changes online checks only;
+it does not alter customers' saved certificates.
+
+Run offline regression tests with `node --test test/freemius-license.test.js`.
+Live activation must still be verified with the configured Vercel/Freemius account.
+
+API references:
+- https://freemius.com/help/api/licenses/list/
+- https://freemius.com/help/api/licenses/activate/
+- https://freemius.com/help/api/installations/list-installs/
+- https://freemius.com/help/api/users/retrieve/
+
+## Legacy Lemon Squeezy License Entitlements
 
 The license API endpoints default missing `productId` values to `noctatape` for older plugin clients. Lemon Squeezy still validates every key through `/v1/licenses/validate`; the backend then checks whether the returned Lemon `product_id` or `variant_id` grants the requested product before validation or activation succeeds.
 
@@ -70,3 +147,4 @@ LEMON_LICENSE_BUNDLES_JSON={
   }
 }
 ```
+
